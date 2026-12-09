@@ -1,4 +1,4 @@
-const FORM_ENDPOINT = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwca2HsnPd_Yxl7oJop8_cZtGXHqzBueP23LZoDEXlnY7qwworGZOHt9qHw_GeQ2TcC/exec';
 
 if (form) {
   form.addEventListener('submit', async (event) => {
@@ -62,7 +62,7 @@ if (form) {
       await fetch(FORM_ENDPOINT, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
 
