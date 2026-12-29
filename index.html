@@ -47,40 +47,41 @@
       --navy-deep: #091A36;
       --navy-mid: #0E2954;
       --royal: #2463A6;
-      --royal-hover: #1C518A;
       --gold: #D6B779;
       --gold-dark: #B6934F;
-      --surface: #F4F7FA;
-      --ink: #334155;
+      --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--surface);
-      color: var(--ink);
+      background-color: #F4F7FA;
+      color: #334155;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Header Enhancement */
-    #site-header {
-      transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    /* Subtle architectural dot grid for light sections */
+    .bg-editorial-grid {
+      background-image: radial-gradient(rgba(14, 41, 84, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
     }
 
+    /* Sticky Header Scroll State */
     .nav-scrolled {
       background-color: rgba(9, 26, 54, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 10px 30px -6px rgba(9, 26, 54, 0.45);
-      border-bottom-color: rgba(214, 183, 121, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(9, 26, 54, 0.34);
+      border-bottom-color: rgba(214, 183, 121, 0.22);
     }
 
-    .nav-link-underline {
+    /* Desktop Nav Link Gold Underline */
+    .nav-link-refined {
       position: relative;
       padding-bottom: 4px;
     }
 
-    .nav-link-underline::after {
+    .nav-link-refined::after {
       content: '';
       position: absolute;
       left: 0;
@@ -90,91 +91,145 @@
       background: linear-gradient(90deg, var(--gold), rgba(214, 183, 121, 0.2));
       transform: scaleX(0);
       transform-origin: right;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s var(--smooth-ease);
     }
 
-    .nav-link-underline:hover::after {
+    .nav-link-refined:hover::after {
       transform: scaleX(1);
       transform-origin: left;
     }
 
-    /* Hero 7-Horse Chariot Background Presentation */
-    .hero-chariot-bg {
-      animation: heroSlowZoom 24s ease-in-out infinite alternate;
-      filter: contrast(1.06) saturate(1.08);
+    /* Hero 7-Horse Sarathi Chariot Background Emblem (Pure CSS Isolation & Blend) */
+    .hero-chariot-backdrop {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
     }
 
-    @keyframes heroSlowZoom {
-      from {
-        transform: scale(1.02);
+    .hero-chariot-frame {
+      position: relative;
+      width: min(920px, 98vw);
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      opacity: 0.34;
+      transform: translateY(-4%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 66% at 50% 50%, #000 42%, transparent 86%);
+      mask-image: radial-gradient(ellipse 70% 66% at 50% 50%, #000 42%, transparent 86%);
+      animation: chariot-breathe 11s ease-in-out infinite;
+    }
+
+    .hero-chariot-img {
+      position: absolute;
+      left: 50%;
+      top: -14%;
+      width: 310%;
+      max-width: none;
+      height: auto;
+      transform: translateX(-50%);
+      filter: invert(1) hue-rotate(180deg) saturate(1.45) contrast(1.16) brightness(1.06);
+      mix-blend-mode: screen;
+      user-select: none;
+    }
+
+    @keyframes chariot-breathe {
+      0%, 100% {
+        transform: translateY(-4%) scale(1);
+        opacity: 0.32;
       }
-      to {
-        transform: scale(1.09);
+      50% {
+        transform: translateY(-5.5%) scale(1.03);
+        opacity: 0.42;
       }
     }
 
-    /* Pure CSS Tactile "Magnetic-Feel" Buttons (Zero JS Required) */
-    .btn-magnetic {
+    /* Pure CSS Magnetic-Feel Button System (Spring Lift + Sheen + Halo + Icon Pull) */
+    .magnetic-btn,
+    .filter-btn {
       position: relative;
       overflow: hidden;
       isolation: isolate;
+      will-change: transform, box-shadow;
       transition:
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s var(--spring-ease),
+        box-shadow 0.35s var(--smooth-ease),
         background-color 0.25s ease,
-        border-color 0.25s ease;
-      will-change: transform;
+        border-color 0.25s ease,
+        color 0.25s ease;
     }
 
-    .btn-magnetic::before {
+    .magnetic-btn::before,
+    .filter-btn::before {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(
         115deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.24) 50%,
-        transparent 80%
+        transparent 18%,
+        rgba(255, 255, 255, 0.26) 48%,
+        transparent 78%
       );
-      transform: translateX(-130%);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-125%) skewX(-18deg);
+      transition: transform 0.65s var(--smooth-ease);
       pointer-events: none;
       z-index: -1;
     }
 
-    .btn-magnetic:hover {
+    .magnetic-btn:hover,
+    .filter-btn:hover {
       transform: translateY(-3px) scale(1.035);
-      box-shadow: 0 14px 28px -8px rgba(36, 99, 166, 0.48), 0 0 0 3px rgba(214, 183, 121, 0.22);
+      box-shadow:
+        0 14px 30px -8px rgba(36, 99, 166, 0.42),
+        0 0 0 1px rgba(214, 183, 121, 0.35);
     }
 
-    .btn-magnetic:hover::before {
-      transform: translateX(130%);
+    .magnetic-btn:hover::before,
+    .filter-btn:hover::before {
+      transform: translateX(125%) skewX(-18deg);
     }
 
-    .btn-magnetic:active {
-      transform: translateY(-1px) scale(0.985);
-      box-shadow: 0 6px 14px -4px rgba(9, 26, 54, 0.35);
+    .magnetic-btn:active,
+    .filter-btn:active {
+      transform: translateY(-1px) scale(0.98);
+      transition-duration: 0.12s;
     }
 
-    .btn-magnetic-outline:hover {
-      box-shadow: 0 12px 26px -8px rgba(9, 26, 54, 0.55), 0 0 0 2px rgba(214, 183, 121, 0.4);
+    .magnetic-btn svg,
+    .enquire-service-btn svg {
+      transition: transform 0.35s var(--spring-ease);
+    }
+
+    .magnetic-btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    .magnetic-btn-up:hover svg {
+      transform: translateY(-3px);
+    }
+
+    .magnetic-btn-outline:hover {
+      box-shadow:
+        0 12px 26px -8px rgba(214, 183, 121, 0.32),
+        0 0 0 1px rgba(214, 183, 121, 0.55);
       border-color: rgba(214, 183, 121, 0.8);
     }
 
-    /* Enhanced Service Cards (Styled via CSS so JS re-renders retain upgrades) */
-    #services-grid .service-card {
+    /* Enhanced Service Cards (Matches JS-rendered .service-card & .enquire-service-btn) */
+    .service-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
-      border: 1px solid rgba(214, 224, 235, 0.95);
-      box-shadow: 0 4px 16px -6px rgba(9, 26, 54, 0.06);
       transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.28s ease;
+        transform 0.35s var(--smooth-ease),
+        box-shadow 0.35s var(--smooth-ease),
+        border-color 0.3s ease;
+      box-shadow: 0 4px 16px -6px rgba(9, 26, 54, 0.06);
     }
 
-    #services-grid .service-card::before {
+    .service-card::before {
       content: '';
       position: absolute;
       top: 0;
@@ -184,151 +239,63 @@
       background: linear-gradient(90deg, var(--royal), var(--gold));
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.4s var(--smooth-ease);
     }
 
-    #services-grid .service-card:hover {
+    .service-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 22px 42px -14px rgba(9, 26, 54, 0.16);
-      border-color: rgba(36, 99, 166, 0.45);
+      box-shadow: 0 24px 44px -14px rgba(9, 26, 54, 0.16);
+      border-color: rgba(36, 99, 166, 0.55);
     }
 
-    #services-grid .service-card:hover::before {
+    .service-card:hover::before {
       transform: scaleX(1);
     }
 
-    #services-grid .enquire-service-btn {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
-    }
-
-    #services-grid .enquire-service-btn:hover {
-      transform: translateX(4px);
-    }
-
-    /* Filter Pills CSS Enhancement (persists when JS resets className) */
-    #service-filters .filter-btn {
+    .enquire-service-btn {
+      padding: 6px 12px;
+      margin-left: -12px;
+      border-radius: 9999px;
       transition:
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.28s ease,
+        transform 0.35s var(--spring-ease),
         background-color 0.25s ease,
-        border-color 0.25s ease;
+        color 0.25s ease;
     }
 
-    #service-filters .filter-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px -6px rgba(36, 99, 166, 0.28);
+    .enquire-service-btn:hover {
+      transform: translateX(4px) scale(1.03);
+      background-color: rgba(36, 99, 166, 0.08);
     }
 
-    #service-filters .filter-btn.bg-royal-500 {
-      box-shadow: 0 10px 20px -6px rgba(36, 99, 166, 0.45);
+    .enquire-service-btn:hover svg {
+      transform: translate(2px, -2px);
     }
 
-    /* Left-to-Right Horizontal Scroll Showcase for Leadership */
-    .leadership-scroller {
-      display: flex;
-      gap: 1.5rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 1rem;
-      -webkit-overflow-scrolling: touch;
-      padding: 0.75rem 0.25rem 1.5rem;
-      scrollbar-width: thin;
-      scrollbar-color: var(--gold) rgba(9, 26, 54, 0.08);
+    /* Spotlight Visual Cards */
+    .showcase-card {
+      transition: transform 0.4s var(--smooth-ease), box-shadow 0.4s var(--smooth-ease), border-color 0.3s ease;
     }
 
-    .leadership-scroller::-webkit-scrollbar {
-      height: 7px;
-    }
-
-    .leadership-scroller::-webkit-scrollbar-track {
-      background: rgba(9, 26, 54, 0.08);
-      border-radius: 9999px;
-    }
-
-    .leadership-scroller::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, var(--royal), var(--gold));
-      border-radius: 9999px;
-    }
-
-    .leadership-slide {
-      flex: 0 0 82%;
-      scroll-snap-align: center;
-      transition:
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.35s ease,
-        border-color 0.3s ease;
-    }
-
-    @media (min-width: 640px) {
-      .leadership-slide {
-        flex: 0 0 320px;
-        scroll-snap-align: start;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .leadership-slide {
-        flex: 0 0 340px;
-      }
-    }
-
-    .leadership-slide:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 24px 44px -16px rgba(9, 26, 54, 0.24);
-      border-color: rgba(214, 183, 121, 0.95);
-    }
-
-    .leadership-slide img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .leadership-slide:hover img {
-      transform: scale(1.04);
-    }
-
-    /* Consulted Client Logo Cards */
-    .client-logo-card {
-      position: relative;
-      background: #FFFFFF;
-      border: 1px solid rgba(214, 224, 235, 0.95);
-      box-shadow: 0 4px 14px -6px rgba(9, 26, 54, 0.07);
-      transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.32s ease,
-        border-color 0.28s ease;
-    }
-
-    .client-logo-card:hover {
+    .showcase-card:hover {
       transform: translateY(-5px);
-      border-color: var(--gold);
-      box-shadow: 0 18px 34px -12px rgba(9, 26, 54, 0.16);
+      box-shadow: 0 24px 48px -16px rgba(9, 26, 54, 0.2);
+      border-color: rgba(214, 183, 121, 0.75);
     }
 
-    .client-logo-card img {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    .showcase-card img {
+      transition: transform 0.65s var(--smooth-ease);
     }
 
-    .client-logo-card:hover img {
-      transform: scale(1.05);
+    .showcase-card:hover img {
+      transform: scale(1.035);
     }
 
-    /* Radio Choice Cards */
-    .choice-card .choice-label {
-      transition:
-        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.25s ease,
-        background-color 0.25s ease,
-        box-shadow 0.25s ease;
-    }
-
-    .choice-card .choice-label:hover {
-      transform: translateY(-2px);
-    }
-
+    /* Form Choice Cards */
     .choice-card input:checked + .choice-label {
       border-color: #2463A6;
       background-color: #F4F7FA;
-      box-shadow: 0 6px 20px -8px rgba(36, 99, 166, 0.28), 0 0 0 2px rgba(36, 99, 166, 0.22);
+      box-shadow: 0 0 0 2px rgba(36, 99, 166, 0.22), 0 8px 20px -8px rgba(36, 99, 166, 0.2);
+      transform: translateY(-2px);
     }
 
     .choice-card input:checked + .choice-label .choice-dot {
@@ -340,17 +307,109 @@
       opacity: 1;
     }
 
+    /* Consulted Brands Left-to-Right Scrollable Marquee */
+    .logo-marquee-viewport {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .logo-marquee-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .logo-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 1.5rem;
+      padding: 0.75rem 0;
+      animation: marquee-ltr 32s linear infinite;
+    }
+
+    .logo-marquee-viewport:hover .logo-marquee-track,
+    .logo-marquee-viewport:focus-within .logo-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-ltr {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    .client-logo-card {
+      flex: 0 0 auto;
+      width: 215px;
+      border-radius: 1rem;
+      border: 1px solid rgba(214, 183, 121, 0.28);
+      background: rgba(255, 255, 255, 0.96);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      box-shadow: 0 10px 26px -12px rgba(9, 26, 54, 0.14);
+      transition: transform 0.35s var(--spring-ease), border-color 0.25s ease, box-shadow 0.35s ease;
+    }
+
+    .client-logo-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--gold);
+      box-shadow: 0 18px 34px -12px rgba(214, 183, 121, 0.35);
+    }
+
+    .client-logo-mat {
+      width: 100%;
+      height: 82px;
+      border-radius: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0.5rem;
+      background-color: #FFFFFF;
+    }
+
+    .client-logo-mat-dark {
+      background-color: #000000;
+    }
+
+    .client-logo-mat img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 640px) {
+      .client-logo-card {
+        width: 175px;
+        padding: 0.85rem 1rem;
+      }
+      .client-logo-mat {
+        height: 68px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hero-chariot-bg {
+      .hero-chariot-frame,
+      .logo-marquee-track {
         animation: none;
       }
-      .btn-magnetic,
-      .btn-magnetic::before,
-      .leadership-slide,
-      .leadership-slide img,
-      .client-logo-card,
-      #services-grid .service-card {
-        transition: none;
+      .magnetic-btn:hover,
+      .filter-btn:hover,
+      .service-card:hover,
+      .client-logo-card:hover {
+        transform: none;
       }
     }
   </style>
@@ -358,7 +417,7 @@
 <body class="antialiased selection:bg-gold-500 selection:text-white">
 
   <!-- Sticky Navigation Bar -->
-  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-espresso-950/80 backdrop-blur-md border-b border-white/10">
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-espresso-950/80 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Brand Wordmark -->
@@ -374,12 +433,12 @@
 
         <!-- Desktop Nav Links -->
         <nav class="hidden md:flex items-center gap-7 lg:gap-8" aria-label="Primary Navigation">
-          <a href="#home" class="nav-link-underline text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Home</a>
-          <a href="#who-are-we" class="nav-link-underline text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Who Are We</a>
-          <a href="#leadership" class="nav-link-underline text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Leadership</a>
-          <a href="#how-we-help" class="nav-link-underline text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">How We Help</a>
-          <a href="#consulted-clients" class="nav-link-underline text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Clients</a>
-          <a href="#consultancy-form" class="btn-magnetic inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-royal-500 text-white text-sm font-semibold hover:bg-royal-600 shadow-md">
+          <a href="#home" class="nav-link-refined text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Home</a>
+          <a href="#who-are-we" class="nav-link-refined text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Who Are We</a>
+          <a href="#leadership" class="nav-link-refined text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Leadership</a>
+          <a href="#how-we-help" class="nav-link-refined text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">How We Help</a>
+          <a href="#clients" class="nav-link-refined text-sm font-medium text-cream-100/90 hover:text-gold-400 transition-colors">Clients</a>
+          <a href="#consultancy-form" class="magnetic-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-royal-500 text-white text-sm font-semibold hover:bg-royal-600 shadow-md">
             Enquire Now
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
@@ -394,14 +453,14 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-espresso-950/98 backdrop-blur-xl border-t border-white/10 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
-      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/10 hover:text-gold-400 transition-colors">Home</a>
-      <a href="#who-are-we" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/10 hover:text-gold-400 transition-colors">Who Are We</a>
-      <a href="#leadership" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/10 hover:text-gold-400 transition-colors">Leadership</a>
-      <a href="#how-we-help" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/10 hover:text-gold-400 transition-colors">How We Help</a>
-      <a href="#consulted-clients" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/10 hover:text-gold-400 transition-colors">Clients</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-espresso-950/98 border-t border-white/10 px-4 pt-3 pb-6 space-y-1 shadow-2xl">
+      <a href="#home" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/5 hover:text-gold-400 transition-colors">Home</a>
+      <a href="#who-are-we" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/5 hover:text-gold-400 transition-colors">Who Are We</a>
+      <a href="#leadership" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/5 hover:text-gold-400 transition-colors">Leadership</a>
+      <a href="#how-we-help" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/5 hover:text-gold-400 transition-colors">How We Help</a>
+      <a href="#clients" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream-100 hover:bg-white/5 hover:text-gold-400 transition-colors">Clients</a>
       <div class="pt-3">
-        <a href="#consultancy-form" class="mobile-nav-link btn-magnetic flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-royal-500 text-white text-sm font-semibold hover:bg-royal-600">
+        <a href="#consultancy-form" class="mobile-nav-link magnetic-btn flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-royal-500 text-white text-sm font-semibold hover:bg-royal-600">
           Enquire Now
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
@@ -412,29 +471,38 @@
   <main>
     <!-- 1, 2, 3. HERO SECTION (Sarathi 7-Horse Chariot Background) -->
     <section id="home" class="relative min-h-[92vh] flex items-center justify-center pt-28 pb-24 overflow-hidden bg-espresso-950">
-      <!-- Sarathi with 7-Horse Chariot Background -->
-      <img
-        src="WhatsApp Image 2026-12-29 at 8.16.20 PM.jpeg"
-        alt="Sarathi seven-horse golden chariot emblem background"
-        class="hero-chariot-bg absolute inset-0 w-full h-full object-cover object-center opacity-50"
-      />
-      <!-- Calibrated Deep Navy Editorial Gradient so the 7-Horse Chariot stays clear while text remains high-contrast -->
-      <div class="absolute inset-0 bg-gradient-to-b from-espresso-950/90 via-espresso-900/70 to-espresso-950/95"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(9,26,54,0.38)_0%,rgba(9,26,54,0.88)_80%)]"></div>
+      <!-- Ambient Radial Light & Vignette -->
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(36,99,166,0.34),rgba(9,26,54,0.96)_72%)]"></div>
+      <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[42rem] h-[22rem] rounded-full bg-gold-500/12 blur-3xl"></div>
+
+      <!-- Sarathi 7-Horse Chariot Emblem Background -->
+      <div class="hero-chariot-backdrop" aria-hidden="true">
+        <div class="hero-chariot-frame">
+          <img
+            src="WhatsApp Image 2026-12-29 at 8.16.12 PM (1).jpeg"
+            alt=""
+            class="hero-chariot-img"
+          />
+        </div>
+      </div>
+
+      <!-- Subtle Navy Contrast Veil -->
+      <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-espresso-950/75 via-espresso-950/55 to-espresso-950/95"></div>
 
       <!-- Centered Hero Content -->
       <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <!-- 1. Center-aligned tagline -->
-        <p class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-espresso-950/65 backdrop-blur-md border border-gold-400/45 text-gold-400 text-xs sm:text-sm font-medium tracking-[0.15em] uppercase mb-7 shadow-lg">
-          <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_8px_#D6B779]"></span>
+        <p class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold-400/40 text-gold-400 text-xs sm:text-sm font-medium tracking-[0.15em] uppercase mb-7 shadow-lg shadow-black/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
           Shaping the Future of F&amp;B, IT and Small Businesses
         </p>
 
         <!-- 2. Main Heading -->
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cream-50 tracking-tight leading-[1.1] uppercase drop-shadow-[0_4px_18px_rgba(9,26,54,0.7)]">
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-bold text-cream-50 tracking-tight leading-[1.1] uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]">
           Sarathi Business Consultancy
         </h1>
 
+        <!-- Ornamental Gold Divider -->
         <div class="flex items-center justify-center gap-3 my-7">
           <span class="w-12 h-px bg-gradient-to-r from-transparent to-gold-400"></span>
           <span class="w-2 h-2 rotate-45 bg-gold-400"></span>
@@ -442,33 +510,34 @@
         </div>
 
         <!-- 3. Lead Description -->
-        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-cream-50/92 leading-relaxed font-normal drop-shadow-[0_2px_10px_rgba(9,26,54,0.6)]">
+        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-cream-100/90 leading-relaxed font-normal">
           From your first business idea to a fully operational food venture, Sarathi Business Consultancy brings together industry expertise, strategic planning, and practical guidance to help you launch, manage, and grow a successful café or restaurant.
         </p>
 
         <!-- Hero Actions -->
         <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#consultancy-form" class="btn-magnetic w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-royal-500 text-white font-semibold text-base hover:bg-royal-600 shadow-xl shadow-black/30">
+          <a href="#consultancy-form" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-royal-500 text-white font-semibold text-base hover:bg-royal-600 shadow-xl shadow-black/30">
             Enquire Now!
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
-          <a href="#how-we-help" class="btn-magnetic btn-magnetic-outline w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-espresso-950/45 backdrop-blur-md border border-cream-200/40 text-cream-50 font-medium text-base hover:bg-white/10">
+          <a href="#how-we-help" class="magnetic-btn magnetic-btn-outline w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/5 backdrop-blur-md border border-cream-200/35 text-cream-50 font-medium text-base hover:bg-white/10">
             Explore Our Services
+            <i data-lucide="compass" class="w-4 h-4 text-gold-400"></i>
           </a>
         </div>
 
-        <!-- Refined Location & Practice Strip -->
-        <div class="mt-14 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 px-6 py-3 rounded-2xl bg-espresso-950/60 backdrop-blur-md border border-white/10 text-xs sm:text-sm text-cream-100/90 shadow-lg">
+        <!-- Trust & Location Strip -->
+        <div class="mt-14 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 px-6 py-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-xs sm:text-sm text-cream-200/85">
           <span class="inline-flex items-center gap-1.5">
             <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i>
             Mysuru, Karnataka
           </span>
-          <span class="hidden sm:inline text-gold-400/40">&bull;</span>
+          <span class="hidden sm:inline text-white/25">&bull;</span>
           <span class="inline-flex items-center gap-1.5">
             <i data-lucide="utensils" class="w-4 h-4 text-gold-400"></i>
             Hospitality &amp; F&amp;B
           </span>
-          <span class="hidden sm:inline text-gold-400/40">&bull;</span>
+          <span class="hidden sm:inline text-white/25">&bull;</span>
           <span class="inline-flex items-center gap-1.5">
             <i data-lucide="briefcase" class="w-4 h-4 text-gold-400"></i>
             IT Firms &amp; Small Businesses
@@ -478,7 +547,7 @@
     </section>
 
     <!-- 4 & 5. WHO ARE WE SECTION -->
-    <section id="who-are-we" class="py-20 sm:py-28 bg-cream-100">
+    <section id="who-are-we" class="py-20 sm:py-28 bg-cream-100 bg-editorial-grid relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <!-- Text Column -->
@@ -503,28 +572,841 @@
 
             <!-- Focus Sector Pills -->
             <div class="mt-8 flex flex-wrap gap-2.5">
-              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm hover:border-gold-400 transition-colors">
-                <i data-lucide="coffee" class="w-3.5 h-3.5 text-royal-500"></i>
-                Restaurants &amp; Cafés
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm hover:border-gold-400 transition-colors">
-                <i data-lucide="building-2" class="w-3.5 h-3.5 text-royal-500"></i>
-                Hotels &amp; Resorts
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm hover:border-gold-400 transition-colors">
-                <i data-lucide="cpu" class="w-3.5 h-3.5 text-royal-500"></i>
-                IT Firms &amp; Startups
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm hover:border-gold-400 transition-colors">
-                <i data-lucide="chef-hat" class="w-3.5 h-3.5 text-royal-500"></i>
-                Food Entrepreneurs
-              </span>
+              <span class="px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm">Restaurants &amp; Cafés</span>
+              <span class="px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm">Hotels &amp; Resorts</span>
+              <span class="px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm">IT Firms &amp; Startups</span>
+              <span class="px-4 py-2 rounded-full bg-cream-50 border border-cream-300 text-espresso-900 text-xs font-semibold shadow-sm">Food Entrepreneurs</span>
+            </div>
+
+            <!-- Key Highlights Row -->
+            <div class="mt-9 grid grid-cols-3 gap-4 pt-7 border-t border-cream-300/80">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">9+</p>
+                <p class="text-xs text-espresso-700/80 mt-1">Core Advisory Pillars</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">5.0&#9733;</p>
+                <p class="text-xs text-espresso-700/80 mt-1">Client Rated Practice</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">100%</p>
+                <p class="text-xs text-espresso-700/80 mt-1">Execution Focused</p>
+              </div>
             </div>
           </div>
 
           <!-- Editorial Photo Column -->
           <div class="lg:col-span-6">
-            <div class="relative p-2.5 rounded-3xl bg-cream-50 border border-cream-300 shadow-2xl shadow-espresso-900/10">
-              <div class="relative rounded-2xl overflow-hidden bg-espresso-950">
+            <div class="showcase-card relative rounded-3xl overflow-hidden shadow-2xl shadow-espresso-900/15 border border-cream-300 bg-cream-50 p-2.5">
+              <div class="relative rounded-2xl overflow-hidden">
                 <img
-                  src="data:image/jpeg;base64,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
+                  src="WhatsApp Image 2026-12-29 at 8.16.12 PM (2).jpeg"
+                  alt="Growing Restaurants, Cafes and Hotel Chains with Sarathi Management Consultancy"
+                  class="w-full h-auto block object-cover"
+                />
+                <div class="absolute bottom-3 left-3 right-3 sm:right-auto bg-espresso-950/90 backdrop-blur-md text-cream-50 px-5 py-3 rounded-xl border border-gold-400/30 shadow-lg">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-semibold">Serving Across Karnataka</p>
+                  <p class="text-xs sm:text-sm font-medium mt-0.5">Rooted in Mysuru &bull; Built for Sustainable Growth</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MIND BEHIND THE SARATHI BUSINESS CONSULTANCY -->
+    <section id="leadership" class="py-20 sm:py-28 bg-cream-200/70 border-y border-cream-300/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <p class="text-xs font-semibold tracking-[0.22em] text-gold-600 uppercase mb-3">Leadership</p>
+          <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-espresso-900 tracking-tight uppercase">
+            MIND BEHIND THE SARATHI BUSINESS CONSULTANCY
+          </h2>
+          <div class="w-16 h-0.5 bg-gradient-to-r from-gold-500 to-royal-500 mx-auto mt-5 mb-5"></div>
+          <p class="text-sm sm:text-base text-espresso-800/80">
+            Hands-on project consulting combining financial clarity, hospitality execution, and measurable business growth.
+          </p>
+        </div>
+
+        <!-- Leadership Visual Showcase Grid -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <!-- Primary Featured Consultant Banner -->
+          <div class="lg:col-span-7 flex flex-col justify-between showcase-card rounded-3xl overflow-hidden bg-cream-50 border border-gold-400/60 shadow-xl shadow-espresso-900/12">
+            <div class="overflow-hidden bg-cream-100">
+              <img
+                src="WhatsApp Image 2026-12-29 at 8.16.12 PM.jpeg"
+                alt="Akash S., Project Consultant at Sarathi Business Consultancy — Building Great Businesses People Believe In"
+                class="w-full h-auto block object-cover"
+              />
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-cream-50 border-t border-cream-200">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-600">Project Consultant</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso-900 mt-1">Akash S.</h3>
+                <p class="text-sm text-espresso-800/80 mt-1">
+                  Turning Vision Into Execution &bull; Delivering Strategic Results across Mysuru &amp; Karnataka.
+                </p>
+              </div>
+              <a href="#consultancy-form" class="magnetic-btn shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso-950 text-cream-50 text-xs font-semibold uppercase tracking-wider hover:bg-royal-500">
+                Book a Session
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Secondary Feature Poster Card -->
+          <div class="lg:col-span-5 showcase-card rounded-3xl overflow-hidden bg-cream-50 border border-cream-300 shadow-xl shadow-espresso-900/10 flex flex-col">
+            <div class="flex-1 overflow-hidden bg-white flex items-center justify-center">
+              <img
+                src="WhatsApp Image 2026-12-29 at 8.16.12 PM (1).jpeg"
+                alt="Sarathi Management Consultancy — Taking Your Business to New Heights"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOW WE HELP SECTION (9-Service Grid + Growth Spotlight) -->
+    <section id="how-we-help" class="py-20 sm:py-28 bg-cream-100 bg-editorial-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto">
+          <p class="text-xs font-semibold tracking-[0.22em] text-gold-600 uppercase mb-3">Our Capabilities</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 tracking-tight uppercase">
+            How We Help
+          </h2>
+          <div class="w-16 h-0.5 bg-gradient-to-r from-gold-500 to-royal-500 mx-auto mt-5 mb-6"></div>
+          <p class="text-base text-espresso-800/80">
+            End-to-end advisory across strategy, hospitality setup, operations, branding, and expansion.
+          </p>
+        </div>
+
+        <!-- Interactive Category Filter -->
+        <div id="service-filters" class="mt-10 flex flex-wrap items-center justify-center gap-3" role="tablist" aria-label="Filter consultancy services">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-royal-500 text-white shadow-sm">
+            All Services (9)
+          </button>
+          <button type="button" data-filter="hospitality" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-cream-50 text-espresso-800 border border-cream-300 hover:border-royal-500 hover:text-royal-500">
+            Hospitality &amp; Setup
+          </button>
+          <button type="button" data-filter="operations" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-cream-50 text-espresso-800 border border-cream-300 hover:border-royal-500 hover:text-royal-500">
+            Operations &amp; Finance
+          </button>
+          <button type="button" data-filter="growth" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-cream-50 text-espresso-800 border border-cream-300 hover:border-royal-500 hover:text-royal-500">
+            Brand &amp; Expansion
+          </button>
+        </div>
+
+        <!-- 9 Service Cards Grid -->
+        <div id="services-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Rendered cleanly by JS from the exact 9 services -->
+        </div>
+
+        <!-- Franchise & Expansion Editorial Banner -->
+        <div class="mt-16 showcase-card rounded-3xl overflow-hidden bg-cream-50 border border-cream-300 shadow-xl shadow-espresso-900/10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-7 overflow-hidden">
+              <img
+                src="WhatsApp Image 2026-12-29 at 8.16.12 PM (3).jpeg"
+                alt="Bold Franchise Moves Start With Smart Guidance — Sarathi Business Consultancy"
+                class="w-full h-auto block object-cover"
+              />
+            </div>
+            <div class="lg:col-span-5 p-7 sm:p-10 space-y-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-200 text-espresso-900 text-[11px] font-semibold uppercase tracking-widest">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5 text-royal-500"></i>
+                Scale With Confidence
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 leading-snug">
+                Ready to Expand Your Outlet or Franchise?
+              </h3>
+              <p class="text-sm sm:text-base text-espresso-800/80 leading-relaxed">
+                From single-outlet profitability to multi-branch SOPs and franchise models, we build repeatable systems designed for Karnataka&rsquo;s hospitality and small business landscape.
+              </p>
+              <div class="pt-2">
+                <a href="#consultancy-form" class="magnetic-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-royal-500 text-white text-sm font-semibold hover:bg-royal-600 shadow-md">
+                  Plan Your Expansion
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. START YOUR CONSULTANCY NOW (Form Section) -->
+    <section id="consultancy-form" class="py-20 sm:py-28 bg-espresso-950 text-cream-50 relative overflow-hidden">
+      <!-- Subtle Decorative Radial Glow -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-gold-500/12 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-0 w-96 h-96 rounded-full bg-royal-500/20 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-semibold tracking-[0.22em] text-gold-400 uppercase mb-3">Get In Touch</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream-50 tracking-tight uppercase">
+            Start Your Consultancy Now
+          </h2>
+          <div class="w-16 h-0.5 bg-gradient-to-r from-gold-400 to-royal-500 mx-auto mt-5 mb-5"></div>
+          <p class="text-sm sm:text-base text-cream-200/80">
+            Tell us a little about yourself and what you are planning, and our Mysuru consultancy team will connect with you.
+          </p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-cream-50 text-espresso-900 rounded-3xl shadow-2xl border border-gold-400/35 overflow-hidden">
+          <div class="h-1.5 w-full bg-gradient-to-r from-royal-500 via-gold-400 to-royal-500"></div>
+          <div class="p-6 sm:p-10">
+            <!-- Selected Service Context Banner (shown if user clicked a service card) -->
+            <div id="selected-service-banner" class="hidden mb-6 flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-cream-200/80 border border-gold-500/40 text-sm text-espresso-900">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                <span>Interested in: <strong id="selected-service-name" class="font-semibold"></strong></span>
+              </div>
+              <button type="button" id="clear-selected-service" class="text-xs font-medium text-espresso-700 hover:text-espresso-950 underline">Clear</button>
+            </div>
+
+            <form id="enquiry-form" novalidate class="space-y-6">
+              <!-- Name Row: First Name & Last Name -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="first-name" class="block text-sm font-semibold text-espresso-900 mb-2">
+                    First Name <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="first-name"
+                    name="firstName"
+                    required
+                    autocomplete="given-name"
+                    placeholder="Enter your first name"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-espresso-900 placeholder:text-espresso-700/45 focus:outline-none focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 transition-all"
+                  />
+                  <p id="first-name-error" class="hidden mt-1.5 text-xs text-red-600 font-medium">Please enter your first name.</p>
+                </div>
+
+                <div>
+                  <label for="last-name" class="block text-sm font-semibold text-espresso-900 mb-2">
+                    Last Name <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="last-name"
+                    name="lastName"
+                    required
+                    autocomplete="family-name"
+                    placeholder="Enter your last name"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-espresso-900 placeholder:text-espresso-700/45 focus:outline-none focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 transition-all"
+                  />
+                  <p id="last-name-error" class="hidden mt-1.5 text-xs text-red-600 font-medium">Please enter your last name.</p>
+                </div>
+              </div>
+
+              <!-- Email Address -->
+              <div>
+                <label for="email-address" class="block text-sm font-semibold text-espresso-900 mb-2">
+                  Email Address <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email-address"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-white border border-cream-300 text-espresso-900 placeholder:text-espresso-700/45 focus:outline-none focus:border-royal-500 focus:ring-2 focus:ring-royal-500/20 transition-all"
+                />
+                <p id="email-error" class="hidden mt-1.5 text-xs text-red-600 font-medium">Please enter a valid email address.</p>
+              </div>
+
+              <!-- Multiple Choice: What are you planning? -->
+              <fieldset>
+                <legend class="block text-sm font-semibold text-espresso-900 mb-3">
+                  What are you planning? <span class="text-red-600">*</span>
+                </legend>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <!-- Option 1 -->
+                  <div class="choice-card">
+                    <input type="radio" id="plan-hospitality" name="planning" value="Hospitality, Small Business" class="sr-only" />
+                    <label for="plan-hospitality" class="choice-label flex items-start gap-3 p-4 rounded-xl border border-cream-300 bg-white cursor-pointer hover:border-gold-400 transition-all h-full">
+                      <span class="choice-dot mt-0.5 w-4 h-4 rounded-full border-2 border-cream-300 flex items-center justify-center shrink-0 transition-colors">
+                        <span class="choice-dot-inner w-1.5 h-1.5 rounded-full bg-white opacity-0 transition-opacity"></span>
+                      </span>
+                      <div>
+                        <span class="block text-sm font-semibold text-espresso-900">Hospitality, Small Business</span>
+                        <span class="block text-xs text-espresso-700/70 mt-0.5">Cafés, restaurants, hotels &amp; ventures</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <!-- Option 2 -->
+                  <div class="choice-card">
+                    <input type="radio" id="plan-it" name="planning" value="IT" class="sr-only" />
+                    <label for="plan-it" class="choice-label flex items-start gap-3 p-4 rounded-xl border border-cream-300 bg-white cursor-pointer hover:border-gold-400 transition-all h-full">
+                      <span class="choice-dot mt-0.5 w-4 h-4 rounded-full border-2 border-cream-300 flex items-center justify-center shrink-0 transition-colors">
+                        <span class="choice-dot-inner w-1.5 h-1.5 rounded-full bg-white opacity-0 transition-opacity"></span>
+                      </span>
+                      <div>
+                        <span class="block text-sm font-semibold text-espresso-900">IT</span>
+                        <span class="block text-xs text-espresso-700/70 mt-0.5">IT firms, tech startups &amp; digital growth</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <!-- Option 3 -->
+                  <div class="choice-card">
+                    <input type="radio" id="plan-info" name="planning" value="Just Information" class="sr-only" />
+                    <label for="plan-info" class="choice-label flex items-start gap-3 p-4 rounded-xl border border-cream-300 bg-white cursor-pointer hover:border-gold-400 transition-all h-full">
+                      <span class="choice-dot mt-0.5 w-4 h-4 rounded-full border-2 border-cream-300 flex items-center justify-center shrink-0 transition-colors">
+                        <span class="choice-dot-inner w-1.5 h-1.5 rounded-full bg-white opacity-0 transition-opacity"></span>
+                      </span>
+                      <div>
+                        <span class="block text-sm font-semibold text-espresso-900">Just Information</span>
+                        <span class="block text-xs text-espresso-700/70 mt-0.5">Exploring options &amp; general queries</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <p id="planning-error" class="hidden mt-2 text-xs text-red-600 font-medium">Please select one option for what you are planning.</p>
+              </fieldset>
+
+              <!-- Submit Button -->
+              <div class="pt-2">
+                <button
+                  type="submit"
+                  class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-royal-500 text-white font-semibold text-base hover:bg-royal-600 shadow-lg"
+                >
+                  Submit Enquiry
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Success State (shown after form submission) -->
+            <div id="form-success" class="hidden text-center py-6">
+              <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso-900">Thank You for Reaching Out</h3>
+              <p id="success-message" class="mt-2 text-sm sm:text-base text-espresso-800/80 max-w-lg mx-auto"></p>
+              <div id="submission-summary" class="mt-6 max-w-md mx-auto bg-cream-100 border border-cream-300 rounded-xl p-4 text-left text-sm space-y-1.5"></div>
+              <button
+                type="button"
+                id="reset-form-btn"
+                class="magnetic-btn mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-espresso-900/20 text-espresso-900 text-sm font-semibold hover:bg-cream-200"
+              >
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                Submit Another Enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONSULTED BRANDS & CLIENTS (Left-to-Right Scrollable Marquee near end of page) -->
+    <section id="clients" class="py-16 sm:py-22 bg-cream-100 border-t border-cream-300/80 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-semibold tracking-[0.22em] text-gold-600 uppercase mb-2.5">Trusted Partnerships</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 tracking-tight uppercase">
+            Brands Consulted by Us
+          </h2>
+          <div class="w-14 h-0.5 bg-gold-500 mx-auto mt-4 mb-4"></div>
+          <p class="text-sm sm:text-base text-espresso-800/75">
+            Hospitality ventures, restaurants, and premier brands that have partnered with Sarathi Business Consultancy.
+          </p>
+        </div>
+
+        <!-- Left-to-Right Smooth Scrollable Logo Showcase -->
+        <div class="logo-marquee-viewport" aria-label="Brands consulted by Sarathi Business Consultancy">
+          <div class="logo-marquee-track">
+            <!-- Set 1 -->
+            <div class="client-logo-card">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.45 PM (1).jpeg" alt="Ivory" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Ivory</span>
+            </div>
+
+            <div class="client-logo-card">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.45 PM.jpeg" alt="M Pro Royal" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">M Pro Royal</span>
+            </div>
+
+            <div class="client-logo-card">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.46 PM (1).jpeg" alt="Hotel Trishna Multicuisine Family Restaurant" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Hotel Trishna</span>
+            </div>
+
+            <div class="client-logo-card">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.46 PM.jpeg" alt="Flying Saucer" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Flying Saucer</span>
+            </div>
+
+            <div class="client-logo-card">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.47 PM (1).jpeg" alt="Little Italy Ristorante" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Little Italy</span>
+            </div>
+
+            <div class="client-logo-card">
+              <div class="client-logo-mat client-logo-mat-dark">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.47 PM.jpeg" alt="ibis Styles" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">ibis Styles</span>
+            </div>
+
+            <!-- Set 2 (Seamless Left-to-Right Loop) -->
+            <div class="client-logo-card" aria-hidden="true">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.45 PM (1).jpeg" alt="" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Ivory</span>
+            </div>
+
+            <div class="client-logo-card" aria-hidden="true">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.45 PM.jpeg" alt="" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">M Pro Royal</span>
+            </div>
+
+            <div class="client-logo-card" aria-hidden="true">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.46 PM (1).jpeg" alt="" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Hotel Trishna</span>
+            </div>
+
+            <div class="client-logo-card" aria-hidden="true">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.46 PM.jpeg" alt="" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Flying Saucer</span>
+            </div>
+
+            <div class="client-logo-card" aria-hidden="true">
+              <div class="client-logo-mat">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.47 PM (1).jpeg" alt="" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">Little Italy</span>
+            </div>
+
+            <div class="client-logo-card" aria-hidden="true">
+              <div class="client-logo-mat client-logo-mat-dark">
+                <img src="WhatsApp Image 2026-12-29 at 8.11.47 PM.jpeg" alt="" loading="lazy" />
+              </div>
+              <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-800/70">ibis Styles</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 text-center text-xs text-espresso-700/60">Hover to pause &bull; Swipe horizontally on touch devices</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-espresso-950 border-t border-white/10 text-cream-200/75 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left space-y-2">
+          <p class="font-serif text-lg font-bold text-cream-50 tracking-wide uppercase">Sarathi Business Consultancy</p>
+          <div class="flex flex-col sm:flex-row flex-wrap items-center md:items-start justify-center md:justify-start gap-x-4 gap-y-1.5 text-xs text-cream-100/85">
+            <a href="tel:7022013796" class="inline-flex items-center gap-1.5 hover:text-gold-400 transition-colors">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
+              <span>7022013796</span>
+            </a>
+            <a href="mailto:Sarathibusinessconsultancy@gmail.com" class="inline-flex items-center gap-1.5 hover:text-gold-400 transition-colors break-all">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
+              <span>Sarathibusinessconsultancy@gmail.com</span>
+            </a>
+            <a href="https://www.google.com/maps/place//@12.2992155,76.6167212,17z/data=!3m1!4b1!4m3!3m2!1s0x3baf7be8dee8e697:0x40660c0fbfec1416!12e1?entry=ttu&amp;g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-gold-400 hover:text-white underline underline-offset-2 transition-colors">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Map</span>
+            </a>
+          </div>
+          <p class="text-xs text-cream-200/60">Mysuru, Karnataka &bull; F&amp;B, IT &amp; Small Business Advisory</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+          <a href="#home" class="hover:text-gold-400 transition-colors">Home</a>
+          <a href="#who-are-we" class="hover:text-gold-400 transition-colors">Who Are We</a>
+          <a href="#leadership" class="hover:text-gold-400 transition-colors">Leadership</a>
+          <a href="#how-we-help" class="hover:text-gold-400 transition-colors">How We Help</a>
+          <a href="#clients" class="hover:text-gold-400 transition-colors">Clients</a>
+          <a href="#consultancy-form" class="hover:text-gold-400 transition-colors">Enquire</a>
+        </div>
+
+        <button
+          type="button"
+          id="scroll-top-btn"
+          class="magnetic-btn magnetic-btn-up inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs font-medium text-cream-100 hover:bg-royal-500 hover:text-white hover:border-royal-500"
+          aria-label="Scroll to top"
+        >
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+          Scroll to Top
+        </button>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 text-center text-xs text-cream-200/50">
+        &copy; 2026 Sarathi Business Consultancy. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICES = [
+      {
+        id: 'financial-consulting',
+        title: 'Financial Consulting',
+        category: 'operations',
+        icon: 'line-chart',
+        description: 'Improving business performance through financial planning, cost optimization, pricing strategies, and profitability analysis.'
+      },
+      {
+        id: 'restaurant-concept',
+        title: 'Restaurant Concept Development',
+        category: 'hospitality',
+        icon: 'compass',
+        description: 'Transforming ideas into distinctive hospitality concepts with strategic planning, market insights, and customer-focused experiences.'
+      },
+      {
+        id: 'menu-engineering',
+        title: 'Menu Engineering',
+        category: 'hospitality',
+        icon: 'book-open',
+        description: 'Designing profitable, well-balanced menus that enhance guest satisfaction while optimizing food costs and revenue.'
+      },
+      {
+        id: 'restaurant-setup',
+        title: 'Restaurant Setup',
+        category: 'hospitality',
+        icon: 'store',
+        description: 'Providing end-to-end guidance for launching restaurants, from planning and kitchen layout to operational readiness.'
+      },
+      {
+        id: 'operations-management',
+        title: 'Operations Management',
+        category: 'operations',
+        icon: 'settings-2',
+        description: 'Streamlining daily operations with efficient systems, standardized processes, and performance-driven strategies.'
+      },
+      {
+        id: 'staff-recruitment',
+        title: 'Staff Recruitment & Training',
+        category: 'operations',
+        icon: 'users',
+        description: 'Building capable teams through structured recruitment, practical training, and service excellence programs.'
+      },
+      {
+        id: 'brand-development',
+        title: 'Brand Development',
+        category: 'growth',
+        icon: 'award',
+        description: 'Creating strong hospitality brands with clear positioning, compelling identity, and memorable guest experiences.'
+      },
+      {
+        id: 'marketing-strategy',
+        title: 'Marketing Strategy',
+        category: 'growth',
+        icon: 'megaphone',
+        description: 'Developing targeted marketing strategies that strengthen brand visibility, attract customers, and support long-term business growth.'
+      },
+      {
+        id: 'franchise-development',
+        title: 'Franchise Development',
+        category: 'growth',
+        icon: 'network',
+        description: 'Helping businesses expand through scalable franchise models, operational frameworks, and brand consistency.'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let selectedService = '';
+
+    function renderServices(filterKey) {
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+
+      const filtered = filterKey === 'all'
+        ? SERVICES
+        : SERVICES.filter((item) => item.category === filterKey);
+
+      grid.innerHTML = filtered.map((service, idx) => `
+        <article class="service-card bg-cream-50 rounded-2xl border border-cream-300 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-espresso-950 text-gold-400 flex items-center justify-center shadow-sm">
+                <i data-lucide="${service.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="text-xs font-semibold tracking-widest text-espresso-700/40">0${idx + 1}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso-900 leading-snug">
+              ${service.title}
+            </h3>
+            <p class="mt-3 text-sm sm:text-[15px] text-espresso-800/80 leading-relaxed">
+              ${service.description}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-200">
+            <button
+              type="button"
+              data-service-title="${service.title}"
+              class="enquire-service-btn inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-royal-500 hover:text-espresso-950 transition-colors"
+            >
+              Enquire About This
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function setSelectedService(title) {
+      selectedService = title;
+      const banner = document.getElementById('selected-service-banner');
+      const nameEl = document.getElementById('selected-service-name');
+      if (!banner || !nameEl) return;
+
+      if (title) {
+        nameEl.textContent = title;
+        banner.classList.remove('hidden');
+        // Pre-select Hospitality, Small Business if none chosen yet
+        const checked = document.querySelector('input[name="planning"]:checked');
+        if (!checked) {
+          const hospRadio = document.getElementById('plan-hospitality');
+          if (hospRadio) hospRadio.checked = true;
+        }
+      } else {
+        nameEl.textContent = '';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function initApp() {
+      renderServices(activeFilter);
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            if (iconOpen && iconClose) {
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      // Header scroll styling
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        if (!header) return;
+        if (window.scrollY > 24) {
+          header.classList.add('nav-scrolled');
+        } else {
+          header.classList.remove('nav-scrolled');
+        }
+      });
+
+      // Service filter buttons
+      const filterContainer = document.getElementById('service-filters');
+      if (filterContainer) {
+        filterContainer.addEventListener('click', (event) => {
+          const btn = event.target.closest('.filter-btn');
+          if (!btn) return;
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+
+          filterContainer.querySelectorAll('.filter-btn').forEach((b) => {
+            const isActive = b === btn;
+            b.className = isActive
+              ? 'filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-royal-500 text-white shadow-sm'
+              : 'filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-cream-50 text-espresso-800 border border-cream-300 hover:border-royal-500 hover:text-royal-500';
+          });
+
+          renderServices(activeFilter);
+        });
+      }
+
+      // Delegate "Enquire About This" clicks from service cards
+      const servicesGrid = document.getElementById('services-grid');
+      if (servicesGrid) {
+        servicesGrid.addEventListener('click', (event) => {
+          const btn = event.target.closest('.enquire-service-btn');
+          if (!btn) return;
+          const title = btn.getAttribute('data-service-title') || '';
+          setSelectedService(title);
+          const formSection = document.getElementById('consultancy-form');
+          if (formSection) {
+            formSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+
+      // Clear selected service
+      const clearBtn = document.getElementById('clear-selected-service');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => setSelectedService(''));
+      }
+
+      // Form validation & submission
+      const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwca2HsnPd_Yxl7oJop8_cZtGXHqzBueP23LZoDEXlnY7qwworGZOHt9qHw_GeQ2TcC/exec';
+      const form = document.getElementById('enquiry-form');
+      const successBox = document.getElementById('form-success');
+      const successMessage = document.getElementById('success-message');
+      const summaryBox = document.getElementById('submission-summary');
+      const resetBtn = document.getElementById('reset-form-btn');
+
+      const firstNameInput = document.getElementById('first-name');
+      const lastNameInput = document.getElementById('last-name');
+      const emailInput = document.getElementById('email-address');
+      const firstNameErr = document.getElementById('first-name-error');
+      const lastNameErr = document.getElementById('last-name-error');
+      const emailErr = document.getElementById('email-error');
+      const planningErr = document.getElementById('planning-error');
+
+
+if (form) {
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const firstName = (firstNameInput ? firstNameInput.value : '').trim();
+    const lastName = (lastNameInput ? lastNameInput.value : '').trim();
+    const email = (emailInput ? emailInput.value : '').trim();
+    const planningNode = document.querySelector('input[name="planning"]:checked');
+    const planning = planningNode ? planningNode.value : '';
+
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    let valid = true;
+
+    if (!firstName) {
+      if (firstNameErr) firstNameErr.classList.remove('hidden');
+      valid = false;
+    } else if (firstNameErr) {
+      firstNameErr.classList.add('hidden');
+    }
+
+    if (!lastName) {
+      if (lastNameErr) lastNameErr.classList.remove('hidden');
+      valid = false;
+    } else if (lastNameErr) {
+      lastNameErr.classList.add('hidden');
+    }
+
+    if (!emailValid) {
+      if (emailErr) emailErr.classList.remove('hidden');
+      valid = false;
+    } else if (emailErr) {
+      emailErr.classList.add('hidden');
+    }
+
+    if (!planning) {
+      if (planningErr) planningErr.classList.remove('hidden');
+      valid = false;
+    } else if (planningErr) {
+      planningErr.classList.add('hidden');
+    }
+
+    if (!valid) return;
+
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    const enquiryData = {
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      planning: planning,
+      service: selectedService || ''
+    };
+
+    try {
+      await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(enquiryData)
+      });
+
+      form.classList.add('hidden');
+
+      if (successBox) successBox.classList.remove('hidden');
+
+      if (successMessage) {
+        successMessage.textContent =
+          `Thank you, ${firstName}! Your enquiry has been sent for processing.`;
+      }
+
+      if (summaryBox) {
+        summaryBox.textContent =
+          `Name: ${firstName} ${lastName} | Email: ${email} | Planning: ${planning} | Service: ${selectedService || 'Not selected'}`;
+      }
+
+    } catch (error) {
+      alert('We could not send your enquiry. Please check your internet connection and try again.');
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
+
+      if (resetBtn && form && successBox) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          setSelectedService('');
+          successBox.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
+
+      // Scroll to top
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
